@@ -1,0 +1,154 @@
+version: "v0.4"
+project:
+  name: "Alaoglu–Erdős rational prime powers via four exponentials"
+  description: >-
+    If p and q are distinct primes and x is real, rationality of both p^x
+    and q^x forces x to be an integer. For irrational x, the pairs
+    (log p, log q) and (1, x) are each linearly independent over the
+    rationals. The four exponentials theorem then makes at least one of
+    p, p^x, q and q^x transcendental. For rational x, unique factorization
+    forces the reduced denominator to be one. This formalization combines
+    OpenAI's four exponentials theorem with the reduction and rational
+    step from Left to Solve.
+  authors: ["Evan Sinclair Smith"]
+  responsible_maintainers: ["Evan Sinclair Smith"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11J81"]
+sources:
+  - title: "Two rational powers of distinct primes"
+    authors: ["Evan Sinclair Smith"]
+    type: "other"
+    id: "https://github.com/evnsnclr/solved-conjectures/blob/b1096a67bf3052e6b97e72e974925eb353a126f7/results/alaoglu-erdos/PROOF.md"
+    relationship: "formalizes"
+    note: >-
+      Solved Conjectures v1.2.0 records the application. The present port
+      retains its primary Lean proof by factorization and inversion.
+      The note also gives an equivalent argument using a valuation.
+      Smith's contribution is the integration and verification of earlier
+      work. No claim of mathematical priority is made.
+  - title: "On highly composite and similar numbers"
+    authors: ["Leonidas Alaoglu", "Paul Erdős"]
+    type: "paper"
+    id: "https://users.renyi.hu/~p_erdos/1944-03.pdf#page=3"
+    location: "Transactions of the American Mathematical Society 56 (1944), pp. 448–469, question on p. 449."
+    relationship: "background"
+    note: "The source of the two-prime question. The formal statement specifies a real exponent."
+  - title: "An Elementary Problem Equivalent to the Riemann Hypothesis"
+    authors: ["Jeffrey C. Lagarias"]
+    type: "paper"
+    id: "https://arxiv.org/pdf/math/0008177v2#page=5"
+    location: "Version 2, p. 5 and footnote 2."
+    relationship: "background"
+    note: >-
+      Records the conditional implication from four exponentials.
+      Distinctness of the primes is implicit there and explicit here.
+  - title: "Schanuel's conjecture"
+    authors: ["OpenAI"]
+    type: "paper"
+    id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/build/main.tex#L281-L290"
+    location: "Corollary 1.3, p. 3."
+    relationship: "background"
+    note: >-
+      This is the substantive transcendence input. We use the ordinary
+      complex four exponentials theorem for rationally independent pairs.
+      The Solution includes its Lean proof as a dependency.
+related_formalizations:
+  - id: "https://github.com/evnsnclr/solved-conjectures/blob/b1096a67bf3052e6b97e72e974925eb353a126f7/results/alaoglu-erdos/lean/AlaogluErdos.lean"
+    relationship: "adapts"
+    note: >-
+      This ports the primary R1 integration from Lean 4.34.1 to 4.35.0,
+      separating a Mathlib-only Challenge from the proof and its dependencies.
+      NOTICE lists the 24 adapted dependency modules.
+      The alternate valuation proof by @fluxxnexus with @hafidh561's import
+      edit remains in the earlier collection.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Wikipedia/ColossallyAbundantNumber.lean#L177-L185"
+    relationship: "adapts"
+    note: >-
+      The Formal Conjectures Authors supplied the statement, introduced by
+      @mzhorvath1 in PR 8058. The Challenge keeps its name, hypotheses and
+      conclusion. The Solution imports no catalogue declaration.
+  - id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Exponential/FourExponentials.lean#L31-L34"
+    relationship: "builds-on"
+    note: >-
+      AE.H1 assigns OpenAI's general theorem directly to the first hypothesis.
+      AE.JointFour retains the assembly declaration from Proofs/JointPeriods
+      lines 372–375 with the necessary imports. AE.FourExponentials uses
+      this selection. The special example for bases 2 and 3 plays no role.
+  - id: "https://github.com/evnsnclr/erdos-364-strong-palomar/tree/8c47a43a87d111d858c318313872a0d18d05e5b0/OAI/NumberTheory/Transcendence"
+    relationship: "builds-on"
+    note: >-
+      Smith's Lean 4.35.0 port of the strong Erdős 364 variant supplied
+      four compatibility changes in the shared OpenAI modules Place.Defs,
+      Place.Value, Shared.Batcher and Diagonal.HostCargo.
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/668073a07a1a2c3555239fc30f6dade0e3ad2336/reductions/ColossallyAbundantNumber.alaoglu_erdos_prime_powers_rational_conjecture.R1.lean"
+    relationship: "adapts"
+    note: >-
+      Michael Bisbjerg (@LordMike, PR 13036) proved the reduction R1.
+      AE.Reduction imports Mathlib, expands the target type and exposes
+      the two hypotheses.
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/7ef5e4b5b801fe133b4cfb5169c6c91320d0b65d/proofs/ColossallyAbundantNumber.alaoglu_erdos_prime_powers_rational_conjecture.R1.H2.lean"
+    relationship: "adapts"
+    note: >-
+      AE.Original uses @ppleskov's original H2 (PR 24685), with a local
+      reduction import and final theorem name. It handles negative exponents
+      by inversion before comparing prime factorizations.
+  - id: "https://github.com/kimihiro64/alaoglu-erdos-lean/blob/618392ab5574bd173bad619dd1bdcf57c88180e1/AlaogluRatios.lean#L680-L741"
+    relationship: "other"
+    note: >-
+      @kimihiro64 subsequently supplied a separate proof of the same
+      statement via R2 and OpenAI's logarithm independence theorem.
+      Their follow-up cites the earlier R1 release. We compared the
+      statements without importing or replaying their proof.
+status:
+  scope: >-
+    The two-prime theorem for every real exponent, including zero and
+    negative exponents. The prime-ratio question about consecutive
+    colossally abundant numbers is outside this formalization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: "Source comparison, Lean integration, porting, verification work, drafting and internal review."
+      prompting_notes: "Evan Sinclair Smith directed the work and requested the original R1 argument."
+    - method: "agent"
+      framework: "Anthropic Claude Code"
+      tool_setup: "Reported by @LordMike for the upstream reduction in Left to Solve PR 13036."
+    - method: "agent"
+      framework: "Antigravity"
+      tool_setup: "Reported by @ppleskov for the original rational step in Left to Solve PR 24685."
+    - method: "other"
+      framework: "OpenAI internal model"
+      tool_setup: "OpenAI credits its internal model for the upstream mathematical work."
+  notes: >-
+    The AI-assisted integration and checks are distinct from the upstream
+    mathematical work. The upstream PR descriptions identify the tools for
+    the reduction and rational step. Exact model versions are unverified.
+fidelity:
+  divergences: >-
+    The 1944 question leaves the exponent domain implicit. The Challenge
+    follows Formal Conjectures in taking x real. Both powers use positive
+    real bases. Distinctness is necessary since at the single base 2 the
+    noninteger exponent log 3 / log 2 gives 3. The comparison covers the
+    prime-powers theorem alone. The sole placeholder is in the Challenge.
+review:
+  status: "internal AI review"
+  notes: >-
+    A separate AI reviewer compared the statement, published R1 application,
+    attribution and initial compatibility changes against their sources.
+    The earlier Lean 4.34.1 release received internal AI review, an empty
+    Lean kernel replay of the primary proof and NanoDa checks. Those records
+    concern the earlier release. No external peer review or registry
+    acceptance is claimed for this port.
+alignment:
+  namespace: "ColossallyAbundantNumber"
+  statements:
+    - source: "Alaoglu and Erdős (1944), p. 449"
+      lean: "ColossallyAbundantNumber.alaoglu_erdos_prime_powers_rational_conjecture"
+      module: "Solution"
+      status: "adapted"
+      note: "Distinct natural primes, a real exponent, two rational witnesses and an integer witness."
